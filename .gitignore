@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+yarn.lock
+
+# Environment variables
+.env
+.env.*
+.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Logs
+logs/
+*.log
+
+# Build outputs
+dist/
+build/
+*.tgz
+
+# OS
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+uploads/
+
+# Security scan results
+SECURITY_REPORT.md
+security-scan-*.json
+audit-results.txt
+
+# Docker
+.dockerignore
+
+# Database
+*.sqlite
+*.db
