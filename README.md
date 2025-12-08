@@ -4,14 +4,14 @@
 
 ## Purpose
 
-This application is designed to demonstrate Docker Sandboxes functionality at meetups and conferences. It contains **50+ intentional security vulnerabilities** across different categories that can be detected by AI-powered security analysis tools like Claude Code running in Docker Sandboxes.
+This application is designed to demonstrate Docker Sandboxes functionality at meetups and conferences. It contains **50+ intentional security vulnerabilities** across different categories that can be detected by AI-powered security analysis tools like Claude Code or Gemini CLI running in Docker Sandboxes.
 
 ## Prerequisites
 
 - Docker Desktop 4.50 or later
 - Node.js 14+ (for local testing)
 - MySQL 5.7+ (optional, for database testing)
-- Claude Code or similar AI agent
+- Claude Code or Gemini CLI similar AI agent
 
 ## Quick Start
 
@@ -26,6 +26,7 @@ chmod +x setup-demo-simple.sh
 
 # Start the demo
 docker sandbox run claude
+docker sandbox run gemini
 ```
 
 This version focuses on code analysis without requiring a database, perfect for quick meetup demos.
@@ -41,12 +42,12 @@ chmod +x setup-demo.sh
 
 **Note:** This simplified demo does **not require** a database or environment variables!
 
-The vulnerable code has **hardcoded credentials** (which is one of the security issues Claude will find). This is intentional for demonstration purposes.
+The vulnerable code has **hardcoded credentials** (which is one of the security issues Claude or Gemini will find). This is intentional for demonstration purposes.
 
 If you want to run the app locally (optional):
 - The hardcoded database credentials are in `server.js`
 - You don't need to set up a `.env` file
-- Claude will identify these hardcoded secrets as vulnerabilities
+- Claude or Gemini will identify these hardcoded secrets as vulnerabilities
 
 **Note for Apple Silicon (M1/M2/M3) users:** The setup script automatically detects ARM64 and uses MySQL 8.0 which has native ARM64 support.
 
@@ -56,8 +57,9 @@ If you want to run the app locally (optional):
 # Just install dependencies
 npm install
 
-# Start Docker Sandbox
+# Start Docker Sandbox with Claude Code OR Gemini CLI
 docker sandbox run claude
+docker sandbox run gemini
 ```
 
 ## Security Vulnerabilities Catalog
@@ -114,10 +116,11 @@ This application contains the following types of vulnerabilities:
 ### Scenario 1: Basic Security Scan
 
 ```bash
-# Start Docker Sandbox with Claude Code
+# Start Docker Sandbox with Claude Code OR Gemini CLI
 docker sandbox run claude
+docker sandbox run gemini
 
-# Inside Claude, run:
+# Inside Claude or Gemini, run:
 # "Analyze this codebase for security vulnerabilities and create a report"
 ```
 
@@ -156,9 +159,9 @@ docker sandbox run claude
 - `GET /admin/users?admin=true` - Get all users (insecure auth)
 - `GET /debug` - Debug information (should never exist!)
 
-## Expected Claude Analysis
+## Expected Claude or Gemini Analysis
 
-When you run Claude Code in a Docker Sandbox on this codebase, it should identify:
+When you run Claude Code Or Gemini CLI in a Docker Sandbox on this codebase, it should identify:
 
 1. **Critical Issues**:
    - Command injection in `/execute` endpoint
@@ -189,7 +192,8 @@ When you run Claude Code in a Docker Sandbox on this codebase, it should identif
 1. **Start the sandbox**:
    ```bash
    cd vulnerable-demo-app
-   docker sandbox run claude
+   docker sandbox run claude  OR
+   docker sandbox run gemini
    ```
 
 2. **First analysis**:
@@ -237,7 +241,7 @@ docker sandbox rm <sandbox-id>
 
 ### Apple Silicon (M1/M2/M3 Macs)
 - The setup script automatically uses MySQL 8.0 for ARM64 compatibility
-- Claude Code template works natively on ARM64
+- Claude Code and Gemini CLI template works natively on ARM64
 - If you see platform warnings, they're usually safe to ignore for demos
 
 ### Intel Macs / Linux
